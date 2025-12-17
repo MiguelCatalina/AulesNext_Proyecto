@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Aules NEXT</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    
+    <div class="bg-overlay"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-left">
+            <div class="nav-brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Aules NEXT</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        
+        <div class="nav-right">
+            <div class="notification-bell" id="notificationBell">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge" id="notificationBadge">3</span>
+
+                <div class="notifications-dropdown" id="notificationsDropdown" aria-hidden="true">
+                    <div class="notifications-header">
+                        <i class="fa-solid fa-bell"></i>
+                        <button class="mark-all" id="markAllRead" title="Marcar todas leídas">Marcar todas</button>
+                    </div>
+                    <div class="notifications-list" id="notificationsList"></div>
+                </div>
+            </div>
+
+            <!-- Theme toggle -->
+            <button class="theme-toggle" id="themeToggle" aria-pressed="false" title="Cambiar tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <div class="user-profile" id="userProfile">
+                <div class="student-info">
+                    <img src="https://ui-avatars.com/api/?name=Estudiante&background=random" alt="Estudiante">
+                    <div>
+                        <span id="userName" class="user-name">Estudiante</span>
+                        <small class="student-badge">2º DAM</small>
+                    </div>
+                </div>
+
+                <div class="user-actions">
+                    <button class="icon-btn" id="profileBtn" title="Perfil"><i class="fa-solid fa-user"></i></button>
+                    <button class="icon-btn" id="settingsBtn" title="Ajustes"><i class="fa-solid fa-gear"></i></button>
+                </div>
+            </div>
+
+            <div class="user-dropdown" id="userDropdown" aria-hidden="true">
+                <ul>
+                    <li><a href="#" id="profileLink"><i class="fa-solid fa-user"></i> <span class="sr-only">Mi Perfil</span></a></li>
+                    <li><a href="#" id="settingsLink"><i class="fa-solid fa-gear"></i> <span class="sr-only">Ajustes</span></a></li>
+                    <li><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> <span class="sr-only">Cerrar sesión</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Menú Principal</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item active" data-view="dashboard">
+                            <i class="fa-solid fa-house"></i> <span>Inicio</span>
+                        </li>
+                        <li class="sidebar-item" data-view="courses">
+                            <i class="fa-solid fa-book"></i> <span>Mis Módulos</span>
+                            <span class="badge-mini">6</span>
+                        </li>
+                        <li class="sidebar-item" data-view="calendar">
+                            <i class="fa-solid fa-calendar"></i> <span>Calendario</span>
+                        </li>
+                        <li class="sidebar-item" data-view="grades">
+                            <i class="fa-solid fa-chart-line"></i> <span>Notas</span>
+                        </li>
+                        <li class="sidebar-item" data-view="messages">
+                            <i class="fa-solid fa-envelope"></i> <span>Mensajes</span>
+                            <span class="badge-mini">3</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Accesos Rápidos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item">
+                            <i class="fa-solid fa-code" style="color: #4A90E2;"></i> <span>DWEBC</span>
+                        </li>
+                        <li class="sidebar-item">
+                            <i class="fa-solid fa-palette" style="color: #e74c3c;"></i> <span>DIW</span>
+                        </li>
+                        <li class="sidebar-item">
+                            <i class="fa-solid fa-server" style="color: #2ecc71;"></i> <span>PSP</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <a href="index.html" class="logout-link">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="dashboard-header">
+                <div>
+                    <h2 id="welcomeMessage">Hola, estudiante 👋</h2>
+                    <p>Tienes <span class="highlight-text">2 tareas pendientes</span> para esta semana.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="searchCourses" placeholder="Buscar módulo...">
+                    </div>
+                    <button class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Nueva Tarea
+                    </button>
+                </div>
+            </header>
+
+            <div id="viewDashboard" class="view-container active">
+                <div class="dashboard-welcome">
+                    <h3>Bienvenido al panel</h3>
+                    <p>Desde aquí puedes acceder a tus módulos, calendario, mensajes y notas.</p>
+                </div>
+
+                <!-- Resúmenes dentro del Dashboard -->
+                <section class="dashboard-summaries">
+                    <div class="summary-card calendar-summary" id="dashboardCalendar">
+                        <div class="summary-header">
+                            <h4>Calendario</h4>
+                            <a href="#" class="view-all" data-view="calendar">Ver todos</a>
+                        </div>
+                        <div class="summary-body" id="dashboardUpcomingEvents">Cargando eventos...</div>
+                    </div>
+
+                    <div class="summary-card messages-summary" id="dashboardMessages">
+                        <div class="summary-header">
+                            <h4>Mensajes</h4>
+                            <a href="#" class="view-all" data-view="messages">Ver todos</a>
+                        </div>
+                        <div class="summary-body" id="dashboardMessagesList">Cargando mensajes...</div>
+                    </div>
+
+                    <div class="summary-card grades-summary" id="dashboardGrades">
+                        <div class="summary-header">
+                            <h4>Notas</h4>
+                            <a href="#" class="view-all" data-view="grades">Ver todas</a>
+                        </div>
+                        <div class="summary-body" id="dashboardGradesList">Cargando notas...</div>
+                    </div>
+                </section>
+            </div>
+
+            <div id="viewCourses" class="view-container">
+                <h3>Mis Módulos</h3>
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- los cursos se renderizan dinámicamente desde Data.js -->
+                </div>
+            </div>
+
+            <!-- Vistas adicionales requeridas por dashboard2.js -->
+            <div id="viewCalendar" class="view-container">
+                <section class="calendar-container">
+                        <div class="calendar-header">
+                            <h3 id="currentMonth">Mes</h3>
+                            <div>
+                                <button class="calendar-nav" id="prevMonth">◀</button>
+                                <button class="calendar-nav" id="nextMonth">▶</button>
+                            </div>
+                        </div>
+                        <div id="calendarGrid" class="calendar-grid"></div>
+                        <div id="upcomingEvents" class="calendar-events"></div>
+                    </section>
+                </div>
+
+                <div id="viewMessages" class="view-container">
+                    <div class="messages-layout">
+                        <div class="messages-list" id="messagesList"></div>
+                        <div class="message-detail" id="messageDetail"><p class="empty-state">Selecciona un mensaje</p></div>
+                    </div>
+                </div>
+
+                <div id="viewGrades" class="view-container">
+                    <div class="grades-container" id="gradesContainer"></div>
+                </div>
+
+                <div id="viewFiles" class="view-container">
+                    <div class="files-grid" id="filesGrid"></div>
+                </div>
+
+            </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="dashboard2.js"></script>
+    <script src="data.js"></script>
+</body>
+</html>

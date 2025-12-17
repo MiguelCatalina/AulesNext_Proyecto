@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Aules NEXT | Selección de Etapa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="portal-body">
+
+    <div class="bg-overlay"></div>
+
+    <nav class="portal-nav">
+        <div class="logo">Aules<span>NEXT</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Inicio</a></li>
+            <li><a href="#">Formación</a></li>
+            <li><a href="#">Noticias</a></li>
+            <li><a href="#" class="ai-support"><i class="fa-solid fa-robot"></i> Soporte IA</a></li>
+        </ul>
+    </nav>
+
+    <div class="portal-container">
+        
+        <div class="portal-header">
+            <h1>Bienvenido a tu espacio educativo</h1>
+            <p>Selecciona tu perfil y la plataforma a la que deseas acceder</p>
+            
+            <div class="role-switch-container">
+                <button id="roleStudentBtn" class="role-btn active" onclick="setRole('student', this)">
+                    <i class="fa-solid fa-user-graduate"></i> Alumnado
+                </button>
+                <button id="roleTeacherBtn" class="role-btn" onclick="requestTeacherAccess()">
+                    <i class="fa-solid fa-chalkboard-user"></i> Docente
+                </button>
+            </div>
+
+            <div id="roleIndicator" class="role-indicator">Modo: Alumnado</div>
+
+            <div id="teacherTools" class="teacher-tools" style="display:none; align-items:center;">
+                <button class="btn-teacher" onclick="openTeacherModal('create')"><i class="fa-solid fa-plus"></i> Crear curso</button>
+                <button class="btn-teacher" style="background: linear-gradient(90deg,#2c3e50,#4a90e2); box-shadow: 0 8px 30px rgba(46, 128, 255, 0.12);" onclick="openTeacherModal('upload')"><i class="fa-solid fa-upload"></i> Subir recurso</button>
+            </div>
+        </div>
+
+        <div class="subjects">
+
+            <div class="subject-group">
+                <div class="group-title">Educación Básica</div>
+                <div class="group-grid">
+                    <div class="portal-card c-orange" onclick="goToLogin('Infantil')">
+                        <i class="fa-solid fa-shapes"></i>
+                        <h3>Infantil</h3>
+                    </div>
+                    <div class="portal-card c-purple" onclick="goToLogin('Primaria')">
+                        <i class="fa-solid fa-child-reaching"></i>
+                        <h3>Primaria</h3>
+                    </div>
+                    <div class="portal-card c-teal" onclick="goToLogin('ESO')">
+                        <i class="fa-solid fa-book-open"></i>
+                        <h3>ESO</h3>
+                    </div>
+                    <div class="portal-card c-lime" onclick="goToLogin('Bachiller')">
+                        <i class="fa-solid fa-atom"></i>
+                        <h3>Bachiller</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subject-group">
+                <div class="group-title">Formación Profesional</div>
+                <div class="group-grid">
+                    <div class="portal-card c-green" onclick="goToLogin('FP Presencial')">
+                        <i class="fa-solid fa-tools"></i>
+                        <h3>FP Presencial</h3>
+                    </div>
+                    <div class="portal-card c-pink" onclick="goToLogin('Semipresencial')">
+                        <i class="fa-solid fa-wifi"></i>
+                        <h3>Semipresencial</h3>
+                    </div>
+                    <div class="portal-card c-blue" onclick="goToLogin('Formación Profe')">
+                        <i class="fa-solid fa-chalkboard"></i>
+                        <h3>Formación Prof.</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subject-group">
+                <div class="group-title">Especiales y Otros</div>
+                <div class="group-grid">
+                    <div class="portal-card c-lilac" onclick="goToLogin('Adultos')">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>F. Adultos</h3>
+                    </div>
+                    <div class="portal-card c-dark" onclick="goToLogin('CEED')">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h3>CEED</h3>
+                    </div>
+                    <div class="portal-card c-cyan" onclick="goToLogin('Especiales')">
+                        <i class="fa-solid fa-hands-asl-interpreting"></i>
+                        <h3>Especiales</h3>
+                    </div>
+                    <div class="portal-card c-red" onclick="goToLogin('ISEACV')">
+                        <i class="fa-solid fa-palette"></i>
+                        <h3>ISEACV</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Inicializar rol desde localStorage (fallback: student)
+        let currentRole = localStorage.getItem('aulesRole') || 'student';
+
+        function setRole(role, btn) {
+            currentRole = role;
+            // Actualizar visualmente los botones
+            document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // Guardamos en memoria el rol
+            localStorage.setItem('aulesRole', role);
+
+            // Actualizar la UI según el rol
+            updateRoleUI();
+        }
+
+        function updateRoleUI() {
+            const body = document.body;
+            const indicator = document.getElementById('roleIndicator');
+            const teacherTools = document.getElementById('teacherTools');
+            const studentBtn = document.getElementById('roleStudentBtn');
+            const teacherBtn = document.getElementById('roleTeacherBtn');
+
+            // clases en body para estilos específicos
+            body.classList.remove('role-student', 'role-teacher');
+            body.classList.add(`role-${currentRole}`);
+
+            // texto del indicador
+            if (indicator) indicator.textContent = currentRole === 'teacher' ? 'Modo: Docente' : 'Modo: Alumnado';
+
+            // mostrar herramientas solo para docente
+            if (teacherTools) teacherTools.style.display = currentRole === 'teacher' ? 'flex' : 'none';
+
+            // active state en botones
+            if (studentBtn && teacherBtn) {
+                studentBtn.classList.toggle('active', currentRole === 'student');
+                teacherBtn.classList.toggle('active', currentRole === 'teacher');
+            }
+        }
+
+        function goToLogin(stageName) {
+            // Guardamos la etapa elegida y el rol actual
+            localStorage.setItem('aulesStage', stageName);
+            localStorage.setItem('aulesRole', currentRole);
+            // Redirigir al login
+            window.location.href = 'login.html';
+        }
+
+        // Inicialización en carga
+        document.addEventListener('DOMContentLoaded', () => {
+            updateRoleUI();
+        });
+
+        // Contraseña simple para modo docente (se puede personalizar guardando en localStorage)
+        const TEACHER_PASSWORD = localStorage.getItem('teacherPassword') || 'profesor2025';
+
+        function requestTeacherAccess() {
+            // Modal para pedir contraseña (si ya está autenticado, aplicamos rol directamente)
+            if (sessionStorage.getItem('teacherAuthenticated') === 'true') {
+                // ya autenticado en esta sesión
+                setRole('teacher');
+                return;
+            }
+
+            const existing = document.querySelector('.modal-backdrop');
+            if (existing) existing.remove();
+
+            const backdrop = document.createElement('div');
+            backdrop.className = 'modal-backdrop';
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-header">
+                    <div class="modal-title">Acceso Docente</div>
+                    <button class="btn-secondary" id="closeTeacherPass">×</button>
+                </div>
+                <div class="modal-body">
+                    <label>Introduce la contraseña de docente</label>
+                    <input id="teacherPassInput" type="password" placeholder="Contraseña" />
+                    <div id="teacherPassError" style="color:#e74c3c; margin-top:8px; display:none; font-weight:700;">Contraseña incorrecta</div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelTeacherPass">Cancelar</button>
+                    <button class="btn-teacher" id="confirmTeacherPass"><i class="fa-solid fa-key"></i> Verificar</button>
+                </div>
+            `;
+
+            backdrop.appendChild(modal);
+            document.body.appendChild(backdrop);
+
+            const closeBtn = document.getElementById('closeTeacherPass');
+            const cancelBtn = document.getElementById('cancelTeacherPass');
+            const confirmBtn = document.getElementById('confirmTeacherPass');
+            const input = document.getElementById('teacherPassInput');
+            const err = document.getElementById('teacherPassError');
+
+            closeBtn.addEventListener('click', () => backdrop.remove());
+            cancelBtn.addEventListener('click', () => backdrop.remove());
+
+            function fail() {
+                err.style.display = 'block';
+                input.value = '';
+                input.focus();
+            }
+
+            confirmBtn.addEventListener('click', () => {
+                const val = input.value || '';
+                if (val === TEACHER_PASSWORD) {
+                    // conceder acceso en sesión
+                    localStorage.setItem('aulesRole', 'teacher');
+                    sessionStorage.setItem('teacherAuthenticated', 'true');
+                    updateRoleUI();
+                    backdrop.remove();
+                    alert('Acceso docente concedido');
+                } else {
+                    fail();
+                }
+            });
+
+            // permitir Enter
+            input.addEventListener('keypress', (e) => { if (e.key === 'Enter') confirmBtn.click(); });
+            input.focus();
+        }
+    </script>
+
+    <script>
+        // Función que abre modal de docente en la portada (reutiliza estructura simple)
+        function openTeacherModal(type) {
+            // type: 'create' | 'upload'
+            const existing = document.querySelector('.modal-backdrop');
+            if (existing) existing.remove();
+
+            const backdrop = document.createElement('div');
+            backdrop.className = 'modal-backdrop';
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+
+            if (type === 'create') {
+                modal.innerHTML = `
+                    <div class="modal-header">
+                        <div class="modal-title">Crear nuevo curso</div>
+                        <button class="btn-secondary" id="closeModal">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Nombre del curso</label>
+                        <input id="indexCourseName" type="text" placeholder="Nombre del curso" />
+                        <label style="margin-top:8px;">Descripción</label>
+                        <textarea id="indexCourseDesc" placeholder="Descripción breve..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-secondary" id="cancelIndexCreate">Cancelar</button>
+                        <button class="btn-teacher" id="confirmIndexCreate"><i class="fa-solid fa-circle-plus"></i> Crear</button>
+                    </div>
+                `;
+
+                backdrop.appendChild(modal);
+                document.body.appendChild(backdrop);
+
+                document.getElementById('closeModal').addEventListener('click', () => backdrop.remove());
+                document.getElementById('cancelIndexCreate').addEventListener('click', () => backdrop.remove());
+                document.getElementById('confirmIndexCreate').addEventListener('click', () => {
+                    const name = document.getElementById('indexCourseName').value.trim();
+                    const desc = document.getElementById('indexCourseDesc').value.trim();
+                    if (!name) { alert('El nombre del curso es obligatorio'); return; }
+
+                    // Simulamos creación en AppData si existe y mostramos mensaje
+                    if (typeof AppData !== 'undefined') {
+                        AppData.courses = AppData.courses || [];
+                        AppData.courses.unshift({ id: 'portal-' + Date.now(), name: name, code: name.split(' ').map(w=>w[0]).join('').toUpperCase(), badge: 'Nuevo', teacher: localStorage.getItem('aulesRole') === 'teacher' ? 'Tú' : 'Equipo', image: '', progress: 0, status: 'active', tasks: [], lastActivity: new Date().toISOString(), description: desc });
+                    }
+
+                    backdrop.remove();
+                    alert('Curso creado correctamente (simulado)');
+                });
+
+            } else {
+                modal.innerHTML = `
+                    <div class="modal-header">
+                        <div class="modal-title">Subir recurso</div>
+                        <button class="btn-secondary" id="closeModal2">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <label>Título del recurso</label>
+                        <input id="resourceTitle" type="text" placeholder="Nombre del archivo o recurso" />
+                        <label style="margin-top:8px;">Descripción</label>
+                        <textarea id="resourceDesc" placeholder="Descripción breve..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-secondary" id="cancelUpload">Cancelar</button>
+                        <button class="btn-teacher" id="confirmUpload"><i class="fa-solid fa-upload"></i> Subir</button>
+                    </div>
+                `;
+
+                backdrop.appendChild(modal);
+                document.body.appendChild(backdrop);
+
+                document.getElementById('closeModal2').addEventListener('click', () => backdrop.remove());
+                document.getElementById('cancelUpload').addEventListener('click', () => backdrop.remove());
+                document.getElementById('confirmUpload').addEventListener('click', () => {
+                    const title = document.getElementById('resourceTitle').value.trim();
+                    if (!title) { alert('Debe indicar el título'); return; }
+                    backdrop.remove();
+                    alert('Recurso subido (simulado)');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
